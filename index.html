@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="برنامج الكشف المبكر عن أمراض الغدة الدرقية في المنزل - أول خدمة في السعودية تشمل ألتراساوند وتحاليل وكشف طبي منزلي. احجز الآن">
+    <meta name="keywords" content="فحص الغدة الدرقية، فحص منزلي، الترساوند، تحاليل الغدة، كشف طبي منزلي، الرياض، السعودية">
+    <title>برنامج الكشف المبكر عن أمراض الغدة الدرقية في المنزل | ذات</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts - Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #c084a8;
+            --accent-color: #f472b6;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f9fafb;
+            --white: #ffffff;
+            --success: #10b981;
+            --gradient: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            line-height: 1.8;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .cta-btn {
+            background: var(--gradient);
+            color: var(--white);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(30, 58, 138, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--gradient);
+            color: var(--white);
+            padding: 4rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.1)" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,106.7C1248,96,1344,96,1392,96L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-text p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .trust-badges {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.2);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Problem Section */
+        .problem-section {
+            padding: 5rem 0;
+            background: var(--bg-light);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 3rem;
+        }
+
+        .symptoms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .symptom-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+
+        .symptom-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .symptom-card i {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .symptom-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        /* Services Section */
+        .services-section {
+            padding: 5rem 0;
+            background: var(--white);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: var(--gradient);
+            color: var(--white);
+            padding: 3rem;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            transition: transform 0.5s;
+        }
+
+        .service-card:hover {
+            transform: scale(1.05);
+        }
+
+        .service-card:hover::before {
+            transform: translate(-30%, -30%);
+        }
+
+        .service-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card ul {
+            list-style: none;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card li {
+            padding: 0.5rem 0;
+            padding-right: 1.5rem;
+            position: relative;
+        }
+
+        .service-card li::before {
+            content: '✓';
+            position: absolute;
+            right: 0;
+            font-weight: bold;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: 5rem 0;
+            background: var(--bg-light);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 3rem auto;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-number {
+            background: var(--gradient);
+            color: var(--white);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            flex-shrink: 0;
+            box-shadow: 0 5px 15px rgba(30, 58, 138, 0.3);
+        }
+
+        .timeline-content {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            flex: 1;
+        }
+
+        .timeline-content h3 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Target Audience */
+        .target-section {
+            padding: 5rem 0;
+            background: var(--white);
+        }
+
+        .target-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .target-card {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 15px;
+            border-right: 5px solid var(--secondary-color);
+            transition: all 0.3s;
+        }
+
+        .target-card:hover {
+            background: var(--white);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transform: translateX(-10px);
+        }
+
+        .target-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Why Choose Us */
+        .why-choose {
+            padding: 5rem 0;
+            background: var(--gradient);
+            color: var(--white);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-box {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+
+        .feature-box:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-10px);
+        }
+
+        .feature-box i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            padding: 5rem 0;
+            background: var(--white);
+        }
+
+        .pricing-card {
+            max-width: 500px;
+            margin: 3rem auto;
+            background: var(--gradient);
+            color: var(--white);
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card::before {
+            content: 'عرض خاص';
+            position: absolute;
+            top: 20px;
+            left: -30px;
+            background: var(--accent-color);
+            padding: 0.5rem 3rem;
+            transform: rotate(-45deg);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .price {
+            font-size: 4rem;
+            font-weight: 800;
+            margin: 1rem 0;
+        }
+
+        .price-details {
+            text-align: right;
+            margin-top: 2rem;
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+        }
+
+        .price-details li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            padding: 5rem 0;
+            background: var(--bg-light);
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 3rem auto;
+        }
+
+        .faq-item {
+            background: var(--white);
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            background: var(--white);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--primary-color);
+            transition: background 0.3s;
+        }
+
+        .faq-question:hover {
+            background: var(--bg-light);
+        }
+
+        .faq-question i {
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s;
+            padding: 0 1.5rem;
+            color: var(--text-light);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 1.5rem;
+        }
+
+        /* CTA Section */
+        .final-cta {
+            padding: 5rem 0;
+            background: var(--gradient);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-options {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-btn {
+            background: var(--white);
+            color: var(--primary-color);
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .contact-btn.whatsapp {
+            background: #25D366;
+            color: var(--white);
+        }
+
+        .contact-btn.phone {
+            background: var(--accent-color);
+            color: var(--white);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: var(--white);
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            padding: 0.3rem 0;
+        }
+
+        .footer-section a {
+            color: var(--white);
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .footer-section a:hover {
+            opacity: 1;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            background: rgba(255,255,255,0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.7;
+        }
+
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: #25D366;
+            color: var(--white);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.5);
+            z-index: 999;
+            animation: pulse 2s infinite;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            cursor: pointer;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .hero-text p {
+                font-size: 1.1rem;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                flex-direction: column;
+                background: var(--white);
+                width: 100%;
+                padding: 2rem;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+                transition: right 0.3s;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .timeline-item {
+                flex-direction: column;
+            }
+
+            .contact-options {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .contact-btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+
+        /* Loading Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <!-- <header>
+        <nav class="container">
+            <div class="logo">ذات - Thaat</div>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#services">البرنامج</a></li>
+                <li><a href="#how-it-works">كيف يعمل</a></li>
+                <li><a href="#pricing">الأسعار</a></li>
+                <li><a href="#faq">الأسئلة</a></li>
+                <li><a href="#contact" class="cta-btn">احجز الآن</a></li>
+            </ul>
+        </nav>
+    </header> -->
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>لأول مرة في الرياض 🏆</h1>
+                    <p>برنامج الكشف المبكر عن أمراض الغدة الدرقية في المنزل</p>
+                    <p style="font-size: 1.1rem;">فحص شامل يشمل الألتراساوند والتحاليل المخبرية والكشف الطبي في راحة منزلك</p>
+                    <a href="#contact" class="cta-btn" style="display: inline-block; margin-top: 1rem;">
+                        <i class="fas fa-calendar-check"></i> احجز موعدك الآن
+                    </a>
+                    <div class="trust-badges">
+                        <div class="badge">
+                            <i class="fas fa-certificate"></i>
+                            <span>مرخص من وزارة الصحة</span>
+                        </div>
+                        <div class="badge">
+                            <i class="fas fa-user-md"></i>
+                            <span>كادر طبي معتمد</span>
+                        </div>
+                        <div class="badge">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>جميع مناطق الرياض</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="برنامج الكشف المبكر عن أمراض الغدة الدرقية في المنزل.webp" alt="برنامج الكشف المبكر عن أمراض الغدة الدرقية">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem-section" id="problem">
+        <div class="container">
+            <h2 class="section-title">هل تعاني من هذه الأعراض؟</h2>
+            <p class="section-subtitle">قد تكون مؤشرات لمشاكل في الغدة الدرقية</p>
+            
+            <div class="symptoms-grid fade-in">
+                <div class="symptom-card">
+                    <i class="fas fa-tired"></i>
+                    <h3>التعب المستمر</h3>
+                    <p>إرهاق دائم حتى مع الراحة الكافية</p>
+                </div>
+                <div class="symptom-card">
+                    <i class="fas fa-weight"></i>
+                    <h3>تغيرات الوزن</h3>
+                    <p>زيادة أو نقصان غير مبرر</p>
+                </div>
+                <div class="symptom-card">
+                    <i class="fas fa-heartbeat"></i>
+                    <h3>خفقان القلب</h3>
+                    <p>سرعة أو بطء في ضربات القلب</p>
+                </div>
+                <div class="symptom-card">
+                    <i class="fas fa-thermometer-half"></i>
+                    <h3>حساسية للحرارة</h3>
+                    <p>شعور دائم بالبرد أو الحرارة</p>
+                </div>
+                <div class="symptom-card">
+                    <i class="fas fa-brain"></i>
+                    <h3>مشاكل التركيز</h3>
+                    <p>صعوبة التركيز والنسيان</p>
+                </div>
+                <div class="symptom-card">
+                    <i class="fas fa-sad-tear"></i>
+                    <h3>اضطرابات المزاج</h3>
+                    <p>اكتئاب وتقلبات مزاجية</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem; padding: 2rem; background: var(--white); border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.08);">
+                <h3 style="color: var(--primary-color); font-size: 1.8rem; margin-bottom: 1rem;">
+                    <i class="fas fa-exclamation-triangle" style="color: #f59e0b;"></i>
+                    الكشف المبكر ينقذ حياتك
+                </h3>
+                <p style="font-size: 1.1rem; color: var(--text-light);">
+                    برنامجنا الشامل يكشف عن أمراض الغدة الدرقية مبكرًا ويحميك من المضاعفات الخطيرة
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+        <div class="container">
+            <h2 class="section-title">ما يشمله البرنامج</h2>
+            <p class="section-subtitle">فحص طبي متكامل في منزلك بأعلى معايير الجودة</p>
+            
+            <div class="services-grid fade-in">
+                <div class="service-card">
+                    <div class="service-icon">🔬</div>
+                    <h3>فحص الألتراساوند</h3>
+                    <ul>
+                        <li>فحص الموجات فوق الصوتية للغدة</li>
+                        <li>كشف العقيدات والتضخم</li>
+                        <li>قياس دقيق لحجم الغدة</li>
+                        <li>تحديد طبيعة العقيدات</li>
+                        <li>أحدث الأجهزة المحمولة</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">💉</div>
+                    <h3>التحاليل المخبرية</h3>
+                    <ul>
+                        <li>فحص هرمون TSH</li>
+                        <li>فحص هرمونات T3 و T4</li>
+                        <li>اختبارات الأجسام المضادة</li>
+                        <li>سحب عينة دم في المنزل</li>
+                        <li>نتائج دقيقة ومعتمدة</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">👨‍⚕️</div>
+                    <h3>الكشف الطبي</h3>
+                    <ul>
+                        <li>زيارة طبيب متخصص</li>
+                        <li>فحص سريري شامل</li>
+                        <li>تقييم الأعراض</li>
+                        <li>تقرير طبي مفصل</li>
+                        <li>خطة علاجية مخصصة</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <h2 class="section-title">كيف يعمل البرنامج؟</h2>
+            <p class="section-subtitle">خطوات بسيطة للحصول على فحص شامل في منزلك</p>
+            
+            <div class="timeline fade-in">
+                <div class="timeline-item">
+                    <div class="timeline-number">1</div>
+                    <div class="timeline-content">
+                        <h3>احجز موعدك</h3>
+                        <p>اختر الوقت المناسب لك عبر الموقع أو الواتساب أو الاتصال المباشر. فريقنا متاح للرد على استفساراتك</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">2</div>
+                    <div class="timeline-content">
+                        <h3>استقبل الفريق الطبي</h3>
+                        <p>يزورك فريقنا الطبي المتخصص في منزلك بالموعد المحدد مع جميع الأجهزة والمعدات اللازمة</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">3</div>
+                    <div class="timeline-content">
+                        <h3>إجراء الفحوصات</h3>
+                        <p>يتم إجراء فحص الألتراساوند، سحب عينة الدم للتحاليل، والكشف الطبي الشامل في جلسة واحدة</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">4</div>
+                    <div class="timeline-content">
+                        <h3>احصل على النتائج</h3>
+                        <p>تصلك النتائج الكاملة مع تقرير طبي مفصل خلال 24-48 ساعة عبر البريد الإلكتروني أو الواتساب</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">5</div>
+                    <div class="timeline-content">
+                        <h3>خطة العلاج والمتابعة</h3>
+                        <p>نقدم لك التوصيات الطبية والخطة العلاجية المناسبة مع إمكانية المتابعة الدورية</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Target Audience -->
+    <section class="target-section">
+        <div class="container">
+            <h2 class="section-title">من يحتاج هذا البرنامج؟</h2>
+            <p class="section-subtitle">البرنامج مصمم خصيصًا لهذه الفئات</p>
+            
+            <div class="target-grid fade-in">
+                <div class="target-card">
+                    <i class="fas fa-user-injured"></i>
+                    <h3>الأشخاص الذين يعانون من الأعراض</h3>
+                    <p>تعب مستمر، تغيرات الوزن، اضطرابات المزاج، أو أي أعراض مرتبطة بالغدة الدرقية</p>
+                </div>
+
+                <div class="target-card">
+                    <i class="fas fa-dna"></i>
+                    <h3>من لديهم تاريخ عائلي</h3>
+                    <p>إذا كان لديك أفراد في العائلة مصابون بأمراض الغدة الدرقية</p>
+                </div>
+
+                <div class="target-card">
+                    <i class="fas fa-female"></i>
+                    <h3>النساء في سن اليأس</h3>
+                    <p>النساء في سن اليأس أو بعد الولادة أكثر عرضة لمشاكل الغدة</p>
+                </div>
+
+                <div class="target-card">
+                    <i class="fas fa-heartbeat"></i>
+                    <h3>مرضى الأمراض المزمنة</h3>
+                    <p>مرضى السكري وأمراض المناعة الذاتية</p>
+                </div>
+
+                <div class="target-card">
+                    <i class="fas fa-wheelchair"></i>
+                    <h3>كبار السن</h3>
+                    <p>كبار السن ومحدودي الحركة الذين يصعب عليهم التنقل</p>
+                </div>
+
+                <div class="target-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>الفحص الوقائي</h3>
+                    <p>من يرغبون في فحص دوري للاطمئنان على صحتهم</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-choose">
+        <div class="container">
+            <h2 class="section-title" style="color: var(--white);">لماذا تختار برنامجنا؟</h2>
+            <p class="section-subtitle" style="color: rgba(255,255,255,0.9);">مميزات حصرية تجعلنا الخيار الأفضل</p>
+            
+            <div class="features-grid fade-in">
+                <div class="feature-box">
+                    <i class="fas fa-home"></i>
+                    <h3>الراحة التامة</h3>
+                    <p>في منزلك دون عناء التنقل والانتظار</p>
+                </div>
+
+                <div class="feature-box">
+                    <i class="fas fa-user-md"></i>
+                    <h3>كادر متخصص</h3>
+                    <p>أطباء وفنيون مرخصون ومعتمدون</p>
+                </div>
+
+                <div class="feature-box">
+                    <i class="fas fa-laptop-medical"></i>
+                    <h3>أحدث التقنيات</h3>
+                    <p>أجهزة طبية حديثة ومعتمدة</p>
+                </div>
+
+                <div class="feature-box">
+                    <i class="fas fa-check-double"></i>
+                    <h3>نتائج دقيقة</h3>
+                    <p>تقارير طبية شاملة ومفصلة</p>
+                </div>
+
+                <div class="feature-box">
+                    <i class="fas fa-lock"></i>
+                    <h3>خصوصية كاملة</h3>
+                    <p>سرية تامة لبياناتك الطبية</p>
+                </div>
+
+                <div class="feature-box">
+                    <i class="fas fa-headset"></i>
+                    <h3>متابعة مستمرة</h3>
+                    <p>استشارات ومتابعة بعد الفحص</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing-section" id="pricing">
+        <div class="container">
+            <h2 class="section-title">سعر البرنامج الشامل</h2>
+            <p class="section-subtitle">قيمة استثنائية مقابل صحتك وراحتك</p>
+            
+            <div class="pricing-card fade-in">
+                <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">البرنامج الكامل</h3>
+                <div class="price">1800 ريال</div>
+                <p style="font-size: 1.1rem; margin-bottom: 2rem;">وفّر 40% مقارنة بالمستشفيات</p>
+                
+                <ul class="price-details" style="list-style: none;">
+                    <li>✓ فحص الألتراساوند للغدة الدرقية</li>
+                    <li>✓ التحاليل المخبرية الكاملة (TSH, T3, T4)</li>
+                    <li>✓ اختبارات الأجسام المضادة</li>
+                    <li>✓ زيارة طبيب متخصص للمنزل</li>
+                    <li>✓ الفحص السريري الشامل</li>
+                    <li>✓ تقرير طبي مفصل</li>
+                    <li>✓ خطة علاجية مخصصة</li>
+                    <li>✓ استشارة مجانية بعد النتائج</li>
+                </ul>
+
+                <a href="#contact" class="cta-btn" style="margin-top: 2rem; display: inline-block; background: var(--white); color: var(--primary-color);">
+                    احجز الآن بسعر خاص
+                </a>
+
+                <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">
+                    <i class="fas fa-tag"></i> خصم 15% للحجز قبل نهاية الشهر
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faq">
+        <div class="container">
+            <h2 class="section-title">الأسئلة الشائعة</h2>
+            <p class="section-subtitle">إجابات على أكثر الأسئلة شيوعًا</p>
+            
+            <div class="faq-container fade-in">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>كم تستغرق الزيارة المنزلية؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        تستغرق الزيارة الكاملة حوالي 45-60 دقيقة، تشمل فحص الألتراساوند، سحب عينة الدم، والكشف الطبي الشامل.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>هل الفحص مؤلم؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        فحص الألتراساوند غير مؤلم على الإطلاق. سحب عينة الدم قد يسبب وخز بسيط جدًا لثوانٍ معدودة فقط.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>متى أحصل على النتائج؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        تصلك النتائج الكاملة مع التقرير الطبي المفصل خلال 24-48 ساعة من إجراء الفحص عبر البريد الإلكتروني أو الواتساب.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>هل الخدمة متوفرة في جميع المدن؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        حاليًا الخدمة متوفرة في جميع أنحاء مدينة الرياض. نعمل على التوسع لتغطية المزيد من المدن قريبًا.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>هل يمكنني إلغاء أو تعديل الموعد؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        نعم، يمكنك إلغاء أو تعديل الموعد قبل 24 ساعة من الموعد المحدد دون أي رسوم إضافية.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>هل السعر يشمل جميع الفحوصات؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        نعم، السعر المعلن يشمل جميع الفحوصات: الألتراساوند، التحاليل المخبرية الكاملة، الكشف الطبي، التقرير، والاستشارة. لا توجد رسوم خفية.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>هل الخدمة مغطاة بالتأمين الطبي؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        نوفر لك الفاتورة والتقارير الطبية اللازمة التي يمكنك تقديمها لشركة التأمين الخاصة بك لطلب التعويض حسب وثيقتك.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>هل أحتاج للصيام قبل الفحص؟</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        للحصول على نتائج أكثر دقة، يُفضل الصيام لمدة 8-12 ساعة قبل سحب عينة الدم. سيتم إبلاغك بالتعليمات الكاملة عند الحجز.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta" id="contact">
+        <div class="container">
+            <h2>احجز موعدك الآن واطمئن على صحتك</h2>
+            <p style="font-size: 1.2rem; margin-top: 1rem;">فريقنا الطبي جاهز لخدمتك في أي وقت</p>
+            
+            <div class="contact-options fade-in">
+                <a href="https://wa.me/966920033184" class="contact-btn whatsapp">
+                    <i class="fab fa-whatsapp"></i>
+                    واتساب: 920033184
+                </a>
+
+                <a href="tel:920033184" class="contact-btn phone">
+                    <i class="fas fa-phone-alt"></i>
+                    اتصل الآن: 920033184
+                </a>
+
+                <!-- <a href="https://thaat.co" class="contact-btn">
+                    <i class="fas fa-globe"></i>
+                    احجز عبر الموقع
+                </a> -->
+            </div>
+
+            <p style="margin-top: 2rem; opacity: 0.9;">
+                <i class="fas fa-lock"></i>
+                بياناتك الطبية محمية بالكامل ولن نشاركها مع أي طرف ثالث
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ذات - Thaat</h3>
+                    <p>نقدم أفضل خدمات الرعاية الصحية المنزلية في المملكة العربية السعودية</p>
+                    <div class="social-links">
+                        <a href="https://instagram.com/thaat.app"><i class="fab fa-instagram"></i></a>
+                        <a href="https://twitter.com/thaat_app"><i class="fab fa-twitter"></i></a>
+                        <a href="https://snapchat.com/add/thaat.app"><i class="fab fa-snapchat"></i></a>
+                        <a href="https://thaat.co"><i class="fas fa-globe"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="#services">خدماتنا</a></li>
+                        <li><a href="#how-it-works">كيف نعمل</a></li>
+                        <li><a href="#pricing">الأسعار</a></li>
+                        <li><a href="#faq">الأسئلة الشائعة</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>تواصل معنا</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> 920033184</li>
+                        <li><i class="fas fa-envelope"></i> info@thaat.co</li>
+                        <li><i class="fas fa-map-marker-alt"></i> الرياض، المملكة العربية السعودية</li>
+                        <li><i class="fas fa-clock"></i> 24/7 - متاحون دائمًا</li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>سياسات الموقع</h3>
+                    <ul>
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                        <li><a href="#">شروط الخدمة</a></li>
+                        <li><a href="#">سياسة الإلغاء والاسترجاع</a></li>
+                        <li><a href="#">التراخيص والشهادات</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 ذات - Thaat. جميع الحقوق محفوظة | مرخص من وزارة الصحة السعودية</p>
+            </div>
+        </div>
+    </footer> -->
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/966920033184" class="whatsapp-float" title="تواصل معنا عبر واتساب">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // FAQ Toggle
+        function toggleFaq(element) {
+            const faqItem = element.parentElement;
+            const allFaqItems = document.querySelectorAll('.faq-item');
+            
+            allFaqItems.forEach(item => {
+                if (item !== faqItem) {
+                    item.classList.remove('active');
+                }
+            });
+            
+            faqItem.classList.toggle('active');
+        }
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    document.getElementById('navLinks').classList.remove('active');
+                }
+            });
+        });
+
+        // Fade In Animation on Scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Sticky Header Effect
+        let lastScroll = 0;
+        const header = document.querySelector('header');
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > lastScroll && currentScroll > 100) {
+                header.style.transform = 'translateY(-100%)';
+            } else {
+                header.style.transform = 'translateY(0)';
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Add transition to header
+        header.style.transition = 'transform 0.3s ease-in-out';
+
+        // Prevent image drag
+        document.querySelectorAll('img').forEach(img => {
+            img.addEventListener('dragstart', (e) => e.preventDefault());
+        });
+
+        // Console Log (Optional - Remove in production)
+        console.log('🏥 مرحباً بك في برنامج الكشف المبكر عن أمراض الغدة الدرقية');
+        console.log('📞 للحجز: 920033184');
+    </script>
+</body>
+</html>
